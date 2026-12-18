@@ -12,8 +12,9 @@ export const siteConfig = {
   location: 'Andhra Pradesh, India',
 
   // Replace these two strings with your live details whenever ready:
-  instagramUrl: '[YOUR INSTAGRAM PROFILE URL]',
-  email: '[YOUR EMAIL ADDRESS]',
+  instagramUrl:
+    'https://www.instagram.com/jay_writing_?hvrq=MXVnNDV0em9kOGFwMA%3D%3D&utm_source=qr',
+  email: 'jrofficial2706@gmail.com',
 
   aboutParagraphs: [
     "Hey, I'm J.K. Jay.",
@@ -28,6 +29,9 @@ export const siteConfig = {
   contactSubcopy:
     "Whether you finished a piece at 2 a.m., want to talk character arcs, or just feel like dropping a quick note — my corner of the internet is always open.",
 } as const;
+
+// Live social and contact details:
+// Instagram profile and email are configured below.
 
 export const isLiveUrl = (value: string): boolean =>
   /^https?:\/\//i.test(value.trim());

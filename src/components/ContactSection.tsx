@@ -52,7 +52,7 @@ export function ContactSection() {
               </span>
               <span className="channel-meta">
                 <span className="channel-label">Instagram</span>
-                <span className="channel-value">{siteConfig.instagramUrl}</span>
+              <span className="channel-value">@jay_writing_</span>
               </span>
               <ArrowUpRightIcon aria-hidden="true" style={{ marginInlineStart: 'auto' }} />
             </a>
