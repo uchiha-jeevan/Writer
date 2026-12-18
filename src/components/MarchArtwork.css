@@ -1,0 +1,60 @@
+.march-scene {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  background-color: #d6b68d;
+}
+
+.march-svg {
+  inline-size: 100%;
+  block-size: 100%;
+  transform-origin: center;
+  transition: transform 0.85s var(--ease-editorial);
+}
+
+.story-card:hover .march-svg,
+.story-card:has(.story-card-trigger:focus-visible) .march-svg {
+  transform: scale(1.055);
+}
+
+.march-dust {
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .march-sunbeams {
+    transform-origin: 20% 20%;
+    animation: march-light-sway 12s var(--ease-gentle) infinite alternate;
+  }
+
+  .march-dust {
+    animation: march-mote-float var(--mote-dur, 10s) ease-in-out infinite alternate;
+    animation-delay: var(--mote-del, 0s);
+  }
+
+  @keyframes march-light-sway {
+    from {
+      opacity: 0.78;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(10px, 6px, 0) scale(1.03);
+    }
+  }
+
+  @keyframes march-mote-float {
+    0% {
+      opacity: 0.25;
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      opacity: 0.88;
+    }
+    100% {
+      opacity: 0.3;
+      transform: translate3d(var(--mote-dx, 14px), var(--mote-dy, -22px), 0);
+    }
+  }
+}

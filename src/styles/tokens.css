@@ -1,0 +1,48 @@
+:root {
+  /* Core Palette — Warm Editorial Zine */
+  --bg-cream: #F4EDE2;
+  --bg-paper: #FAF6EF;
+  --bg-sand: #E8DCCB;
+  --bg-night: #171312;
+  --bg-night-elevated: #221C1A;
+
+  --ink-charcoal: #1C1917;
+  --ink-brown: #564134;
+  --ink-muted: #6A5B50;
+  --ink-cream: #F4EDE2;
+  --ink-sand: #CBBBA8;
+  --ink-night-muted: #A49485;
+
+  --accent-terracotta: #C85A32;
+  --accent-terracotta-text: #A54320;
+  --accent-burgundy: #581F27;
+  --accent-ochre: #D9A760;
+
+  --rule-light: rgba(28, 25, 23, 0.14);
+  --rule-strong: rgba(28, 25, 23, 0.28);
+  --rule-night: rgba(244, 237, 226, 0.16);
+
+  /* Typography */
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-hand: 'Caveat', cursive;
+
+  /* Fluid Spacing & Layout */
+  --gutter: clamp(1.15rem, 4vw, 3.5rem);
+  --max-width: 1320px;
+  --nav-height: 4.5rem;
+
+  /* Elevation & Radii */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-paper: 0 18px 42px -18px rgba(28, 25, 23, 0.22);
+  --shadow-float: 0 24px 60px -20px rgba(23, 19, 18, 0.38);
+
+  /* Motion Curves */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.37, 0, 0.63, 1);
+}

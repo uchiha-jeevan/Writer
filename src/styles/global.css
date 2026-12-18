@@ -1,0 +1,265 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-cream);
+  color: var(--ink-charcoal);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  scroll-padding-top: calc(var(--nav-height) + 1.5rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='paused']) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-cream);
+  color: var(--ink-charcoal);
+  overflow-x: clip;
+  min-block-size: 100dvh;
+}
+
+img,
+svg,
+picture {
+  display: block;
+  max-inline-size: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+/* Accessible visually-hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 200;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink-charcoal);
+  color: var(--bg-paper);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--ease-editorial);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* High-contrast keyboard focus ring */
+:where(a:any-link, button, summary, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--accent-terracotta);
+  outline-offset: 3px;
+}
+
+/* Subtle tactile paper grain across the entire site */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.042;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.85'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* Container utility */
+.container {
+  inline-size: min(100% - (var(--gutter) * 2), var(--max-width));
+  margin-inline: auto;
+}
+
+/* Scroll reveal system: visible by default when motion is reduced or paused */
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='paused']) [data-reveal='pending'] {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  html:not([data-motion='paused']) [data-reveal='visible'] {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.78s var(--ease-editorial),
+      transform 0.78s var(--ease-editorial);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+/* Reading Scroll Progress Hairline */
+.scroll-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 2.5px;
+  z-index: 120;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-burgundy));
+  pointer-events: none;
+  transform: scaleX(var(--scroll-progress, 0));
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion='paused']) .scroll-progress {
+      animation: page-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    @keyframes page-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+
+/* Custom Desktop Cursor (mounted only on fine pointers) */
+.custom-cursor-ring,
+.custom-cursor-dot {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 160;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.custom-cursor-dot {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-terracotta);
+  margin-inline-start: -3.5px;
+  margin-block-start: -3.5px;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.custom-cursor-ring {
+  display: grid;
+  place-items: center;
+  inline-size: 38px;
+  block-size: 38px;
+  margin-inline-start: -19px;
+  margin-block-start: -19px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(28, 25, 23, 0.35);
+  background-color: transparent;
+  color: var(--bg-paper);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    width 0.28s var(--ease-editorial),
+    height 0.28s var(--ease-editorial),
+    margin 0.28s var(--ease-editorial),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.2s ease;
+}
+
+.custom-cursor-ring[data-visible='true'],
+.custom-cursor-dot[data-visible='true'] {
+  opacity: 1;
+}
+
+.custom-cursor-ring[data-mode='interactive'] {
+  inline-size: 52px;
+  block-size: 52px;
+  margin-inline-start: -26px;
+  margin-block-start: -26px;
+  border-color: var(--accent-terracotta);
+  background-color: rgba(200, 90, 50, 0.1);
+}
+
+.custom-cursor-ring[data-mode='story'] {
+  inline-size: 84px;
+  block-size: 84px;
+  margin-inline-start: -42px;
+  margin-block-start: -42px;
+  border-color: var(--accent-terracotta);
+  background-color: rgba(28, 25, 23, 0.88);
+  backdrop-filter: blur(4px);
+}
+
+.custom-cursor-dot[data-mode='story'] {
+  opacity: 0;
+}
+
+/* Native <dialog> scroll containment & top-layer transitions */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Respect paused ambient motion attribute */
+html[data-motion='paused'] *,
+html[data-motion='paused'] *::before,
+html[data-motion='paused'] *::after {
+  animation-play-state: paused !important;
+}
